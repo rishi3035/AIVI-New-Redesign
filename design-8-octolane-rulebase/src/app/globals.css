@@ -1,0 +1,70 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --font-code: "Geist Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: #0E0E0E;
+}
+
+body {
+  background-color: #0E0E0E;
+  color: #F7F6F2;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #F76B15;
+  color: #FFFFFF;
+}
+
+/* Bas-Relief Sculptural Stone Artwork Texture */
+.stone-relief-canvas {
+  background-color: #E8E5DC;
+  background-image: 
+    radial-gradient(at 80% 20%, rgba(255, 255, 255, 0.6) 0px, transparent 50%),
+    radial-gradient(at 20% 80%, rgba(184, 179, 163, 0.4) 0px, transparent 50%),
+    linear-gradient(135deg, #DFDBD0 0%, #ECE9DF 50%, #D8D4C8 100%);
+  position: relative;
+}
+
+.stone-relief-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#CFCABF 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Restrained dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E0E0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2D2D2D;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #454545;
+}
