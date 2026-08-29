@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { HeroMockup } from "@/components/hero-mockup";
 import { ProblemSection } from "@/components/section-problem";
+import { PricingSection } from "@/components/section-pricing";
 import { Footer } from "@/components/footer";
 import { DemoModal } from "@/components/demo-modal";
 
@@ -26,6 +27,9 @@ export default function HomePage() {
 
         {/* SECTION 2: THE PROBLEM */}
         <ProblemSection />
+
+        {/* SECTION 9: PRICING PREVIEW */}
+        <PricingSection onOpenDemo={() => setIsDemoOpen(true)} />
       </main>
 
       {/* FOOTER */}
