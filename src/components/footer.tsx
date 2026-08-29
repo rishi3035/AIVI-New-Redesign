@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { 
   ArrowUp, 
@@ -23,8 +24,8 @@ export function Footer() {
     e.preventDefault();
     if (!email.trim()) return;
     setSubscribed(true);
+    setTimeout(() => setSubscribed(false), 4000);
     setEmail("");
-    setTimeout(() => setSubscribed(false), 3500);
   };
 
   const scrollToTop = () => {
@@ -50,7 +51,7 @@ export function Footer() {
   const wordIntelligence = ["I", "N", "T", "E", "L", "L", "I", "G", "E", "N", "C", "E"];
 
   return (
-    <footer className="relative bg-[#0E1017] text-white pt-16 pb-12 border-t border-neutral-800/80 overflow-hidden select-none">
+    <footer className="relative w-full bg-[#080B10] text-white pt-20 pb-12 border-t border-neutral-800 overflow-hidden">
       
       {/* Background ambient glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[320px] bg-gradient-to-t from-[#C8102E]/12 via-[#FF7A1A]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-0" />
@@ -63,16 +64,15 @@ export function Footer() {
           {/* Brand Mission */}
           <div className="lg:col-span-6 space-y-4 text-left">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="size-8 rounded-lg bg-white flex items-center justify-center text-black shadow-xs">
-                <svg viewBox="0 0 24 24" fill="none" className="size-4.5 text-black" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" fillOpacity="0.3" stroke="currentColor"/>
-                  <path d="M2 17L12 22L22 17" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 12L12 17L22 12" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+              <div className="bg-white/95 px-3 py-1.5 rounded-xl border border-white/20 shadow-sm transition-all hover:bg-white">
+                <Image
+                  src="/logos/aivi-logo-white.png"
+                  alt="AI Visibility - Analyze • Track • Grow"
+                  width={160}
+                  height={40}
+                  className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                />
               </div>
-              <span className="font-sora font-extrabold text-xl tracking-tight text-white">
-                AIVI<span className="text-neutral-400 font-normal text-sm ml-1.5">Insights</span>
-              </span>
             </Link>
 
             <p className="font-sans text-sm sm:text-base text-neutral-300 max-w-lg leading-relaxed">

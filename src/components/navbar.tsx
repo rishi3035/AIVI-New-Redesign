@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   Box, 
   Layers, 
@@ -10,7 +11,7 @@ import {
   Clock, 
   Tag, 
   HelpCircle, 
-  ArrowRight,
+  ArrowRight, 
   Menu, 
   X, 
 } from "lucide-react";
@@ -46,17 +47,15 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-5 pointer-events-auto">
         
         {/* Left: Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="size-9 rounded-xl bg-black flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-sm">
-            <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
-              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" fillOpacity="0.3" stroke="currentColor"/>
-              <path d="M2 17L12 22L22 17" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M2 12L12 17L22 12" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-          <span className="font-extrabold text-xl tracking-tight text-neutral-900 transition-colors">
-            AIVI<span className="font-semibold text-neutral-500 text-sm ml-1 hidden sm:inline-block">Insights</span>
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0 px-2 py-1 rounded-2xl bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-sm transition-all hover:bg-white hover:shadow-md">
+          <Image
+            src="/logos/aivi-logo-white.png"
+            alt="AI Visibility - Analyze • Track • Grow"
+            width={180}
+            height={44}
+            className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            priority
+          />
         </Link>
 
         {/* Center: The Floating Pill Navigation with Enhanced Height & Spacing */}
