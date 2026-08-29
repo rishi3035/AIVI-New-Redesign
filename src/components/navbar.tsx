@@ -2,11 +2,21 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
-import { NAV_LINKS } from "@/lib/data";
+import { 
+  Box, 
+  Layers, 
+  LayoutGrid, 
+  FileText, 
+  Clock, 
+  Tag, 
+  HelpCircle, 
+  ArrowRight,
+  Menu, 
+  X, 
+} from "lucide-react";
 
 interface NavbarProps {
-  onOpenDemo: () => void;
+  onOpenDemo?: () => void;
 }
 
 export function Navbar({ onOpenDemo }: NavbarProps) {
@@ -15,92 +25,135 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 15);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navItems = [
+    { label: "Live Audit", icon: Box, href: "/#audit", highlight: true },
+    { label: "BVI Index", icon: Layers, href: "/#bvi-index" },
+    { label: "Engine Matrix", icon: LayoutGrid, href: "/#matrix" },
+    { label: "3D Dossiers", icon: FileText, href: "/#dossiers" },
+    { label: "GEO vs SEO", icon: Clock, href: "/#geo-vs-seo" },
+    { label: "Pricing", icon: Tag, href: "/#pricing" },
+    { label: "FAQ", icon: HelpCircle, href: "/#faq" },
+  ];
+
   return (
-    <header
-      className={`sticky top-0 z-50 w-full tracking-tight transition-all duration-300 ${
-        scrolled
-          ? "bg-[#05070B]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-8 lg:px-12 pt-6 pb-3 transition-all duration-300 pointer-events-none">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-5 pointer-events-auto">
         
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="size-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-            <span className="font-mono font-black text-xs text-[#A8F1F7]">
-              AI<span className="text-white">VI</span>
-            </span>
+        {/* Left: Brand Logo */}
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <div className="size-9 rounded-xl bg-black flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-sm">
+            <svg viewBox="0 0 24 24" fill="none" className="size-5 text-white" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" fillOpacity="0.3" stroke="currentColor"/>
+              <path d="M2 17L12 22L22 17" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 12L12 17L22 12" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </div>
-          <span className="font-bold text-lg text-white tracking-tight group-hover:text-[#A8F1F7] transition-colors">
-            AIVI Intelligence
+          <span className="font-extrabold text-xl tracking-tight text-neutral-900 transition-colors">
+            AIVI<span className="font-semibold text-neutral-500 text-sm ml-1 hidden sm:inline-block">Insights</span>
           </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="flex items-center gap-1 rounded-lg px-3 py-1.5 font-medium text-sm text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Action Button (Agenta Style Aqua Pill) */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onOpenDemo}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#A8F1F7] px-4 py-2 font-bold text-neutral-900 text-xs sm:text-sm shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-[#A8F1F7]/85 active:scale-[0.98]"
-          >
-            <span>Book Demo</span>
-            <ArrowUpRight className="size-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 focus:outline-none transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Slide-down Navigation */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-white/10 bg-[#05070B]/98 backdrop-blur-2xl px-4 pt-2 pb-6 space-y-3 shadow-2xl animate-fade-in text-left">
-          <nav className="flex flex-col space-y-1">
-            {NAV_LINKS.map((item) => (
+        {/* Center: The Floating Pill Navigation with Enhanced Height & Spacing */}
+        <nav 
+          className={`hidden xl:flex items-center gap-2 px-4 py-2.5 rounded-full transition-all duration-300 ${
+            scrolled
+              ? "bg-white/95 backdrop-blur-xl shadow-[0_6px_28px_rgba(0,0,0,0.08)] border border-neutral-200/90"
+              : "bg-white/90 backdrop-blur-md shadow-[0_3px_16px_rgba(0,0,0,0.05)] border border-neutral-200/75"
+          }`}
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            if (item.highlight) {
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold shadow-xs hover:bg-neutral-800 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Icon className="size-4 text-[#FF7A1A]" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            }
+            return (
               <Link
                 key={item.label}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-neutral-700 hover:text-black hover:bg-neutral-100/70 transition-all duration-150"
               >
-                {item.label}
+                <Icon className="size-4 text-neutral-400 group-hover:text-neutral-700" />
+                <span>{item.label}</span>
               </Link>
-            ))}
-          </nav>
-          <div className="pt-2 border-t border-white/10">
+            );
+          })}
+        </nav>
+
+        {/* Right: Pricing Link + "Run Free Audit →" Button */}
+        <div className="flex items-center gap-3.5 shrink-0">
+          <Link
+            href="/#pricing"
+            className="hidden md:inline-block text-sm font-medium text-neutral-700 hover:text-black px-2.5 py-1.5 transition-colors"
+          >
+            Pricing
+          </Link>
+
+          <button
+            onClick={() => onOpenDemo ? onOpenDemo() : window.location.href = "#audit"}
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C8102E] to-[#E02444] hover:from-[#B00D27] hover:to-[#C8102E] text-white px-6 py-2.5 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-sm hover:shadow-md hover:shadow-red-950/10"
+          >
+            <span>Run Free Audit</span>
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </button>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="xl:hidden p-2.5 rounded-full bg-white border border-neutral-200 text-neutral-900 shadow-xs"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+          </button>
+        </div>
+
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden mt-3 pointer-events-auto rounded-3xl bg-white border border-neutral-200/90 p-4 space-y-3 shadow-2xl animate-in fade-in duration-200">
+          <div className="flex flex-col space-y-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link 
+                  key={item.label}
+                  href={item.href} 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-800 hover:bg-neutral-50 transition-colors"
+                >
+                  <Icon className="size-4 text-neutral-500" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="pt-2 border-t border-neutral-100">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenDemo();
+                onOpenDemo?.();
               }}
-              className="w-full py-2.5 rounded-lg bg-[#A8F1F7] text-neutral-900 text-sm font-bold text-center shadow-md"
+              className="w-full py-2.5 rounded-full bg-[#C8102E] text-white text-sm font-semibold text-center shadow-sm hover:bg-[#B00D27] transition-colors flex items-center justify-center gap-2"
             >
-              Book Founder Demo
+              <span>Run Free Audit</span>
+              <ArrowRight className="size-4" />
             </button>
           </div>
         </div>
@@ -108,3 +161,4 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
     </header>
   );
 }
+

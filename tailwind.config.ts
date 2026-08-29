@@ -38,8 +38,12 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Inter", "Plus Jakarta Sans", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "Open Sans", "system-ui", "sans-serif"],
+        jakarta: ["var(--font-jakarta)", "Plus Jakarta Sans", "sans-serif"],
+        display: ["var(--font-display)", "Plus Jakarta Sans", "Sora", "system-ui", "sans-serif"],
+        sora: ["var(--font-sora)", "Sora", "system-ui", "sans-serif"],
+        raleway: ["var(--font-raleway)", "Raleway", "system-ui", "sans-serif"],
+        openSans: ["var(--font-open-sans)", "Open Sans", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
       },
       borderRadius: {
