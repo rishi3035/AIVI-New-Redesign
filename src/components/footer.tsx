@@ -64,13 +64,13 @@ export function Footer() {
           {/* Brand Mission */}
           <div className="lg:col-span-6 space-y-4 text-left">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="bg-white/95 px-3 py-1.5 rounded-xl border border-white/20 shadow-sm transition-all hover:bg-white">
+              <div className="bg-white/95 px-4 py-2 rounded-2xl border border-white/20 shadow-sm transition-all hover:bg-white hover:shadow-md">
                 <Image
                   src="/logos/aivi-logo-white.png"
                   alt="AI Visibility - Analyze • Track • Grow"
-                  width={160}
-                  height={40}
-                  className="h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  width={220}
+                  height={55}
+                  className="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 />
               </div>
             </Link>

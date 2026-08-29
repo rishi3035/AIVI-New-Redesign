@@ -47,13 +47,16 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
       <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-5 pointer-events-auto">
         
         {/* Left: Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0 px-2 py-1 rounded-2xl bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-sm transition-all hover:bg-white hover:shadow-md">
+        <Link 
+          href="/" 
+          className="flex items-center gap-3 group shrink-0 px-3.5 py-1.5 rounded-2xl bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-sm transition-all duration-200 hover:bg-white hover:shadow-md hover:border-neutral-300"
+        >
           <Image
             src="/logos/aivi-logo-white.png"
             alt="AI Visibility - Analyze • Track • Grow"
-            width={180}
-            height={44}
-            className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            width={240}
+            height={60}
+            className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             priority
           />
         </Link>
