@@ -51,7 +51,7 @@ export function Footer() {
   const wordIntelligence = ["I", "N", "T", "E", "L", "L", "I", "G", "E", "N", "C", "E"];
 
   return (
-    <footer className="relative w-full bg-[#080B10] text-white pt-20 pb-12 border-t border-neutral-800 overflow-hidden">
+    <footer id="footer" className="relative w-full bg-[#080B10] text-white pt-20 pb-12 border-t border-neutral-800 overflow-hidden">
       
       {/* Background ambient glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[320px] bg-gradient-to-t from-[#C8102E]/12 via-[#FF7A1A]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-0" />
