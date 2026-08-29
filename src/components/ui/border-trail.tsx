@@ -24,7 +24,7 @@ export function BorderTrail({
   const BASE_TRANSITION = {
     repeat: Infinity,
     duration: 5,
-    ease: "linear",
+    ease: "linear" as const,
   };
 
   return (
@@ -42,7 +42,7 @@ export function BorderTrail({
         transition={{
           ...(transition ?? BASE_TRANSITION),
           delay: delay,
-        }}
+        } as any}
         onAnimationComplete={onAnimationComplete}
       />
     </div>

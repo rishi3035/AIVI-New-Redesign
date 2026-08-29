@@ -35,7 +35,7 @@ interface Plan {
   ctaText: string;
   ctaVariant: "default" | "outline" | "emerald";
   badge?: string;
-  icon: React.ElementType;
+  icon: any;
 }
 
 const plans: Plan[] = [
